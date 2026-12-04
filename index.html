@@ -7,14 +7,18 @@
   <style>
     html, body {
       height: 100%;
+      height: 100dvh;
       margin: 0;
       background: #111;
+      overflow: hidden;
     }
+
     .slideshow {
       position: relative;
       height: 100%;
       overflow: hidden;
     }
+
     .slide {
       position: absolute;
       inset: 0;
@@ -23,37 +27,121 @@
       object-fit: cover;
       opacity: 0;
       pointer-events: none;
-      animation: fade 30s infinite ease-in-out;
+      animation: fade-slide 42s infinite ease-in-out;
+      animation-fill-mode: both;
     }
-    .slide:nth-child(2) { animation-delay: 5s; }
-    .slide:nth-child(3) { animation-delay: 10s; }
-    .slide:nth-child(4) { animation-delay: 15s; }
-    .slide:nth-child(5) { animation-delay: 20s; }
-    .slide:nth-child(6) { animation-delay: 25s; }
-    @keyframes fade {
+
+    .slide:nth-child(1) { animation-delay: 0s; }
+    .slide:nth-child(2) { animation-delay: -37s; }
+    .slide:nth-child(3) { animation-delay: -32s; }
+    .slide:nth-child(4) { animation-delay: -27s; }
+    .slide:nth-child(5) { animation-delay: -22s; }
+    .slide:nth-child(6) { animation-delay: -17s; }
+    .slide:nth-child(7) { animation-delay: -12s; }
+
+    .finale {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      animation: fade-finale 42s infinite ease-in-out;
+      animation-delay: -7s;
+      animation-fill-mode: both;
+    }
+
+    .split {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .split img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (orientation: portrait) {
+      .split {
+        flex-direction: column;
+      }
+      .split img {
+        width: 100%;
+        height: 50%;
+      }
+    }
+
+    .title {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0 1.25rem;
+      color: #fff;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 6.5vw, 4.75rem);
+      letter-spacing: 0.06em;
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 2px 24px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      animation: fade-title 42s infinite ease-in-out;
+      animation-delay: -5s;
+      animation-fill-mode: both;
+    }
+
+    @keyframes fade-slide {
       0% { opacity: 0; }
-      3.333% { opacity: 1; }
-      16.667% { opacity: 1; }
-      20% { opacity: 0; }
+      2.381% { opacity: 1; }
+      11.905% { opacity: 1; }
+      14.286% { opacity: 0; }
       100% { opacity: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .slide { animation-name: cut; animation-timing-function: step-end; }
+
+    @keyframes fade-finale {
+      0% { opacity: 0; }
+      2.381% { opacity: 1; }
+      14.286% { opacity: 1; }
+      16.667% { opacity: 0; }
+      100% { opacity: 0; }
     }
-    @keyframes cut {
-      0%, 16.666% { opacity: 1; }
-      16.667%, 100% { opacity: 0; }
+
+    @keyframes fade-title {
+      0% { opacity: 0; }
+      2.381% { opacity: 1; }
+      9.524% { opacity: 1; }
+      11.905% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide,
+      .finale,
+      .title {
+        animation-timing-function: step-end;
+      }
     }
   </style>
 </head>
 <body>
   <main class="slideshow">
-    <img class="slide" src="images/01-dal.jpg" width="1920" height="1281" alt="Flod i en dal mellan skogsklädda berg i gryningen" draggable="false">
-    <img class="slide" src="images/02-skogssjo.jpg" width="1920" height="1325" alt="Stilla vatten omgivet av barrskog, med berg i dimma" draggable="false">
-    <img class="slide" src="images/03-skog.jpg" width="1920" height="1279" alt="Solbelyst stig genom en grön skog" draggable="false">
-    <img class="slide" src="images/04-fjall.jpg" width="1920" height="1280" alt="Snöklädda berg ovanför en skogsklädd dal" draggable="false">
-    <img class="slide" src="images/05-hav.jpg" width="1920" height="1280" alt="Mörkblå havsvågor under en ljus himmel" draggable="false">
-    <img class="slide" src="images/06-kullar.jpg" width="1920" height="1144" alt="Gröna kullar i dimma vid solnedgång" draggable="false">
+    <img class="slide" src="images/smulan.jpg" width="1920" height="1440" alt="Ljusbrunt marsvin som tittar ut ur ett hål i en stock" draggable="false">
+    <img class="slide" src="images/muffin.jpg" width="1920" height="1440" alt="Ljusbrun hund och ett ljust marsvin i en soffa" draggable="false">
+    <img class="slide" src="images/cola.jpg" width="1440" height="1920" alt="Brun kanin på en trälåda i motljus" draggable="false">
+    <img class="slide" src="images/kanin.jpg" width="1440" height="1920" alt="Ljus kanin bakom ett hönsnät" draggable="false">
+    <img class="slide" src="images/placeholder-1.jpg" width="1920" height="1280" alt="" draggable="false">
+    <img class="slide" src="images/placeholder-2.jpg" width="1920" height="1280" alt="" draggable="false">
+    <img class="slide" src="images/andrej.jpg" width="1440" height="1920" alt="Man i en soffa med en ljusbrun hund" draggable="false">
+    <section class="finale">
+      <div class="split">
+        <img src="images/kim1.jpg" width="640" height="480" alt="Kvinna med glasögon" draggable="false">
+        <img src="images/kim2.jpg" width="1440" height="1920" alt="Kvinna med cykelhjälm och glasögon" draggable="false">
+      </div>
+      <p class="title">Familjen Engqvist</p>
+    </section>
   </main>
 </body>
 </html>
