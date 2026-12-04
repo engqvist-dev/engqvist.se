@@ -62,6 +62,10 @@
     }
 
     @media (orientation: portrait) {
+      .slide.fit-whole {
+        object-fit: contain;
+        background: #111;
+      }
       .split {
         flex-direction: column;
       }
@@ -147,7 +151,7 @@
 <body>
   <main class="slideshow">
     <img class="slide" src="images/smulan.jpg" width="1920" height="1440" alt="Ljusbrunt marsvin som tittar ut ur ett hål i en stock" draggable="false">
-    <img class="slide" src="images/muffin.jpg" width="1920" height="1440" alt="Ljusbrun hund och ett ljust marsvin i en soffa" draggable="false">
+    <img class="slide fit-whole" src="images/muffin.jpg" width="1920" height="1440" alt="Ljusbrun hund och ett ljust marsvin i en soffa" draggable="false">
     <img class="slide" src="images/cola.jpg" width="1440" height="1920" alt="Brun kanin på en trälåda i motljus" draggable="false">
     <img class="slide" src="images/kanin.jpg" width="1440" height="1920" alt="Ljus kanin bakom ett hönsnät" draggable="false">
     <img class="slide" src="images/placeholder-1.jpg" width="1920" height="1280" alt="" draggable="false">
