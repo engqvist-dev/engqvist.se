@@ -75,6 +75,7 @@
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       margin: 0;
@@ -91,6 +92,23 @@
       animation: fade-title 42s infinite ease-in-out;
       animation-delay: -5s;
       animation-fill-mode: both;
+    }
+
+    .title .name {
+      display: block;
+    }
+
+    .title .contact {
+      display: block;
+      margin-top: 1.1rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+    }
+
+    .title a {
+      color: inherit;
+      text-decoration: none;
     }
 
     @keyframes fade-slide {
@@ -140,7 +158,10 @@
         <img src="images/kim1.jpg" width="640" height="480" alt="Kvinna med glasögon" draggable="false">
         <img src="images/kim2.jpg" width="1440" height="1920" alt="Kvinna med cykelhjälm och glasögon" draggable="false">
       </div>
-      <p class="title">Familjen Engqvist</p>
+      <div class="title">
+        <span class="name">Familjen Engqvist</span>
+        <span class="contact">Vid frågor kontakta Andrej Engqvist<br><a href="mailto:andrej@engqvist.se">Andrej@engqvist.se</a></span>
+      </div>
     </section>
   </main>
 </body>
